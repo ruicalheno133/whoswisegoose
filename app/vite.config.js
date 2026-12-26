@@ -4,6 +4,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
   base: '/whoswisegoose/', // <- your GitHub repo name
+  // The Piper TTS worker lazy-loads code, which needs ES module workers
+  worker: { format: 'es' },
   plugins: [
     react(),
     VitePWA({

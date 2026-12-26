@@ -1,124 +1,363 @@
-/* Reset box-sizing for easier sizing */
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
+/* Stats screen. Scoped under .stats so it wins over the global button styles
+   in index.css, and uses the same tokens as the setup and game screens. */
 
-/* Container */
-.stats-screen {
+.stats {
+    --brand: #FFD700;
+    --brand-strong: #e6c200;
+    --brand-soft: #fff8d6;
+    /* Meter: one hue ramp. Deep gold fill on a pale-gold track (2.9:1);
+       every meter also prints its numbers, so the bar is never the only cue. */
+    --meter-fill: #b88a00;
+    --meter-track: #fff8d6;
+    --ink: #1f2328;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --surface: #ffffff;
+    --good: #15803d;
+
     width: 100%;
-    max-width: 100%;
+    max-width: 72rem;
     margin: 0 auto;
-    padding: 2rem 1rem;
-    text-align: center;
-    color: black;
-    overflow-x: hidden;
-    /* prevent horizontal scroll */
-    overflow-y: auto;
-    /* enable vertical scroll if needed */
-    min-height: 100vh;
-    /* allow full height */
-    box-sizing: border-box;
-}
-
-
-/* Fix font-size (was invalid "1") */
-.overall-stats .used-percentage {
-    font-size: 1rem;
-    word-break: break-word;
-    overflow-wrap: break-word;
-}
-
-/* Responsive grid for categories */
-.category-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    max-width: 100%;
-}
-
-/* Responsive breakpoints for smaller screens */
-@media (max-width: 1024px) {
-    .category-stats {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    .category-stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 480px) {
-    .category-stats {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Individual category boxes */
-.category-box {
-    padding: 1rem;
-    background: #f9f9f9;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    color: black;
-    min-width: 0;
-    /* allow shrink */
-    height: auto;
-    font-size: clamp(0.7rem, 1vw, 0.9rem);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    word-break: break-word;
-    overflow-wrap: break-word;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    color: var(--ink);
+    font-family: 'Sofia Sans', system-ui, sans-serif;
+    text-align: left;
 }
 
-/* Back button */
-.back-btn {
-    background-color: #4f46e5;
-    color: white;
-    padding: 0.75rem 1.5rem;
-    border-radius: 10px;
-    font-weight: bold;
-    font-family: 'Oswald', sans-serif;
-    transition: all 0.3s ease;
-    border: none;
-    cursor: pointer;
-    max-width: 100%;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+.stats button {
+    font-family: inherit;
+}
+
+/* Header */
+.stats-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding-top: 0.5rem;
+}
+
+.stats-logo {
+    max-height: 90px;
+    max-width: 22vmin;
+}
+
+.header-spacer {
+    display: block;
+}
+
+.stats .back-btn {
+    justify-self: start;
+    height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.stats .back-btn:hover,
+.stats .back-btn:focus-visible {
+    background: var(--brand-soft);
+    border-color: var(--brand);
+    transform: none;
+}
+
+.stats-title-block {
+    text-align: center;
+    animation: rise-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.stats .stats-title {
+    margin: 0;
+    font-family: 'Luckiest Guy', system-ui, sans-serif;
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+}
+
+.stats-subtitle {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Cards */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    animation: rise-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.stats .card-title {
+    margin: 0 0 0.9rem;
+    font-family: 'Luckiest Guy', system-ui, sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    color: var(--ink);
+}
+
+/* Hero: ring + stat tiles */
+.hero {
+    position: relative;
     overflow: hidden;
-    display: inline-block;
-    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
 }
 
-.back-btn:hover,
-.back-btn:focus {
-    transform: scale(1.05);
-    background-color: #4338ca;
-    outline: none;
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: var(--brand);
 }
 
-/* Titles */
-.category-title {
-    font-family: "Luckiest Guy", cursive;
-    font-size: clamp(1.2rem, 2vw, 2rem);
-    color: inherit;
-    text-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
-    margin-bottom: 0.5rem;
-    user-select: none;
-    white-space: normal;
-    word-break: break-word;
+.hero-ring {
+    position: relative;
+    flex-shrink: 0;
+    width: 8.5rem;
+    height: 8.5rem;
 }
 
-/* Used percentage */
-.used-percentage {
-    font-family: "Oswald", sans-serif;
-    font-weight: 300;
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
-    color: inherit;
-    word-break: break-word;
-    overflow-wrap: break-word;
+.ring {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.ring-track,
+.ring-fill {
+    fill: none;
+    stroke-width: 12;
+}
+
+.ring-track {
+    stroke: var(--meter-track);
+}
+
+.ring-fill {
+    stroke: var(--meter-fill);
+    stroke-linecap: round;
+    animation: ring-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero-ring-label {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+.hero-pct {
+    font-family: 'Luckiest Guy', system-ui, sans-serif;
+    font-size: 2rem;
+    line-height: 1;
+    padding-top: 0.2rem;
+}
+
+.hero-tiles {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+}
+
+.tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.75rem;
+    background: #fafaf7;
+    border: 1px solid #f1f1ee;
+}
+
+.tile-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.tile-value {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.tile-value small {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.empty-note {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.75rem;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+/* Breakdown columns */
+.stats-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: start;
+}
+
+.difficulty-rows,
+.category-rows {
+    display: grid;
+    gap: 0.9rem;
+}
+
+.category-rows {
+    grid-template-columns: 1fr;
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.row-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.row-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    font-family: 'Oswald', system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.row-icon {
+    font-size: 1.05rem;
+}
+
+.row-icon.eggs {
+    letter-spacing: -0.15em;
+    min-width: 3.1rem;
+}
+
+.row-value {
+    flex-shrink: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.badge {
+    font-family: 'Sofia Sans', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--good);
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    border-radius: 999px;
+    padding: 0.05rem 0.45rem;
+    white-space: nowrap;
+}
+
+/* Meter */
+.meter {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--meter-track);
+    overflow: hidden;
+}
+
+.meter-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--meter-fill);
+    transform-origin: left center;
+    animation: grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Desktop: difficulty beside categories, categories in two columns */
+@media (min-width: 900px) {
+    .stats-columns {
+        grid-template-columns: minmax(17rem, 1fr) 2.4fr;
+    }
+
+    .category-rows {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 2rem;
+    }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem 1rem 1rem;
+    }
+
+    .hero-ring {
+        align-self: center;
+        width: 7.5rem;
+        height: 7.5rem;
+    }
+
+    .hero-tiles {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-tiles .tile:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .stats-logo {
+        max-height: 64px;
+    }
+}
+
+@keyframes rise-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes ring-in {
+    from { stroke-dashoffset: 327; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stats *,
+    .stats *::before {
+        animation: none !important;
+        transition: none !important;
+    }
 }

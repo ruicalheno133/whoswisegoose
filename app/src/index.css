@@ -22,7 +22,9 @@
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
+  /* Top-aligned: vertical centring pushes tall pages above the window,
+     where they can't be scrolled back into view */
+  align-items: flex-start;
   box-sizing: border-box;
 
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
@@ -41,9 +43,24 @@
 body {
   margin: 0;
   display: flex;
-  place-items: center;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
   min-width: 320px;
   min-height: 100vh;
+}
+
+/* Let screens use the full window width */
+#root {
+  width: 100%;
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  #root {
+    padding: 0.75rem;
+  }
 }
 
 h1,
